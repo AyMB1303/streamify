@@ -2,12 +2,6 @@
 
 A modern streaming UI built with SvelteKit that aggregates movies and TV shows metadata from TMDB and embeds content from third-party providers.
 
-<p>
-  <img src="./screenshots/screenshot1.png" width="320" alt="Streamify screenshot 1" />
-  <img src="./screenshots/screenshot2.png" width="320" alt="Streamify screenshot 2" />
-  <img src="./screenshots/screenshot3.png" width="320" alt="Streamify screenshot 3" />
-</p>
-
 ## Features
 
 - TMDB-powered catalog, search, and filters
@@ -32,56 +26,13 @@ A modern streaming UI built with SvelteKit that aggregates movies and TV shows m
 
 ### Local Setup
 
-1. Clone the repo:
-```bash
-git clone https://github.com/aymen/streamify.git
-cd streamify
-```
-
-2. Configure environment:
-```bash
-cp .env.example .env
-```
-
-3. Install dependencies:
-```bash
-pnpm install
-```
-
-4. (Optional) Set up the database:
-```bash
-pnpm prisma generate
-pnpm prisma migrate dev
-```
-
-5. Start the dev server:
-```bash
-pnpm dev
-```
-
-App runs at http://localhost:5173
-
-## Docker
-
-1. Set required environment variables:
-   - `JWT_SECRET`
-   - `TMDB_API_KEY`
-   - `MYSQL_PASSWORD`
-   - `MYSQL_ROOT_PASSWORD`
-
-2. Start with Docker Compose:
-```bash
-docker compose up --build
-```
-
-3. Run migrations:
-```bash
-docker compose exec web pnpm prisma migrate dev
-```
+1. Clone the repo and enter the directory
+2. Copy `.env.example` to `.env` and fill in your values
+3. Run `pnpm install`
+4. Run `pnpm prisma generate` then `pnpm prisma migrate dev`
+5. Run `pnpm dev` — app starts at http://localhost:5173
 
 ## Environment Variables
-
-See `.env.example` for all available options. Key variables:
 
 | Variable | Description |
 |---|---|
@@ -89,8 +40,6 @@ See `.env.example` for all available options. Key variables:
 | `JWT_SECRET` | Secret key for JWT signing |
 | `TMDB_API_KEY` | Your TMDB API key |
 | `TMDB_API_URL` | TMDB base API URL |
-| `VIDSRC_BASE_URL` | VidSrc embed base URL |
-| `VIDLINK_BASE_URL` | VidLink embed base URL |
 
 ## Scripts
 
@@ -99,22 +48,10 @@ See `.env.example` for all available options. Key variables:
 | `pnpm dev` | Start dev server |
 | `pnpm build` | Production build |
 | `pnpm test` | Run tests |
-| `pnpm check` | Type checking |
 
-## Project Structure
+## Credits
 
-```
-streamify/
-├── src/
-│   ├── lib/
-│   │   ├── components/   # Svelte UI components
-│   │   ├── server/       # Server-only logic (auth, Prisma, middleware)
-│   │   └── services/     # Client + shared services
-│   └── routes/           # SvelteKit file-based routing + API
-├── prisma/
-│   └── schema.prisma     # Database schema
-└── static/               # Static assets
-```
+Based on the original [Streamium](https://github.com/gmonarque/streamium) project by [@gmonarque](https://github.com/gmonarque). This is a modified and rebranded version.
 
 ## License
 
@@ -122,4 +59,4 @@ MIT — see [LICENSE](./LICENSE) for details.
 
 ## Disclaimer
 
-This project embeds third-party content and does not host any media files. Use it only with properly licensed content and in compliance with applicable laws. Provided as-is without any warranty.
+Streamify does not host any media files. All content is linked from third-party services. We are not affiliated with any provider and have no control over the content they distribute.
